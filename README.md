@@ -3777,3 +3777,5 @@ ScreenPilot is not just “a chatbot inside Chrome.” Its engineering value is 
 **User-controlled browser capture → structured context transfer → backend validation → context-aware model request → safe response rendering → conversation continuity.**
 
 If you can explain why each boundary exists, what can fail at that boundary, and how you debugged it, you can explain the project as an engineer rather than simply listing technologies.
+#   s c r e e n p i l o t  
+ 
