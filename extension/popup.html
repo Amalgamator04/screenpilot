@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenPilot AI</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <main class="app-container">
+
+        <header class="app-header">
+            <div>
+                <h1>SCREENPILOT AI ✳</h1>
+                <p>Your personal AI copilot</p>
+            </div>
+
+            <button id="newChat" class="new-chat-btn" type="button">
+                + New Chat
+            </button>
+        </header>
+
+        <section class="status-section">
+            <span class="status-indicator"></span>
+            <span id="status">Connecting to ScreenPilot...</span>
+        </section>
+
+        <section class="toolbar">
+            <button id="analyze" type="button">
+                ANALYZE THIS PAGE
+            </button>
+        </section>
+
+        <section class="history-section">
+            <label for="conversationSelect">YOUR CONVERSATIONS</label>
+            <select id="conversationSelect">
+                <option value="">Current conversation</option>
+            </select>
+        </section>
+
+        <section class="chat-section">
+
+            <div class="chat-heading">
+                <h2>YOUR CHAT</h2>
+                <span id="chatStatus">Ready</span>
+            </div>
+
+            <div id="chatMessages" aria-live="polite">
+
+                <div class="welcome-message">
+                    <div class="welcome-icon">✳</div>
+                    <h3>Hey! I'm ScreenPilot.</h3>
+                    <p>
+                        I can understand your current webpage, explain code,
+                        help with SQL problems, and answer follow-up questions.
+                    </p>
+                    <p>Analyze a page or simply start chatting!</p>
+                </div>
+
+            </div>
+
+            <div class="chat-input-area">
+                <textarea
+                    id="question"
+                    rows="3"
+                    placeholder="Ask anything about your screen..."
+                ></textarea>
+
+                <div class="input-actions">
+                    <span>ScreenPilot remembers this conversation.</span>
+
+                    <button id="ask" type="button">
+                        SEND ↑
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <span>SCREENPILOT AI</span>
+            <span>Context-aware intelligence</span>
+        </footer>
+
+    </main>
+
+    <script src="vendor/purify.min.js"></script>
+    <script src="vendor/marked.umd.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
