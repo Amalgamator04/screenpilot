@@ -205,7 +205,7 @@ screenpilot-ai/
 │   ├── popup.html
 │   ├── popup.css
 │   ├── popup.js
-│   └── vendor/                 # bundled frontend libraries, if used
+│   └── vendor/                 
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
