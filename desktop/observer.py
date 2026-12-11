@@ -4,7 +4,7 @@ import time
 import requests
 from datetime import datetime, timezone
 
-API = f"http://{os.getenv('SCREENPILOT_HOST', '127.0.0.1')}:{os.getenv('SCREENPILOT_PORT', '8765')}"
+API = f"http://{os.getenv('SCREENPILOT_HOST', '127.0.0.1')}:{os.getenv('SCREENPILOT_PORT', '8766')}"
 EXCLUDED_HINTS = ("password", "1password", "bitwarden", "bank", "payment", "incognito")
 
 def foreground_window():

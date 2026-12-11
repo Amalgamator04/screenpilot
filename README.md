@@ -275,8 +275,9 @@ source .venv/bin/activate
 
 ### 3. Install dependencies
 
-``` bash
-pip install -r requirements.txt
+``` powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 If the project uses additional optional desktop or screenshot
@@ -285,11 +286,24 @@ dependencies, install them only if they are listed in the current
 
 ### 4. Configure environment variables
 
-Create a local `.env` file in the project root. Use `.env.example` as a
-template if it exists.
+From the project root, copy `.env.example` to `.env`:
+
+**Windows PowerShell**
+
+``` powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+
+``` bash
+cp .env.example .env
+```
+
+Then edit `.env` and replace the placeholder:
 
 ``` env
-GEMINI_API_KEY=replace_with_your_own_key
+GEMINI_API_KEY=replace_with_your_gemini_api_key
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
@@ -299,19 +313,31 @@ code.
 
 ### 5. Start the backend
 
-From the project root, run:
+On Windows, double-click `run_backend.bat` in the project folder. Keep
+the console window open while you use the extension; closing it stops
+the backend. The script uses the project's `.venv` when available.
 
-``` powershell
-uvicorn backend.main:app --reload --host 127.0.0.1 --port 8765
+On macOS or Linux, start the backend from the project root with:
+
+``` bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8766
 ```
 
 The local API should be available at:
 
--   API base: `http://127.0.0.1:8765`
--   Health check: `http://127.0.0.1:8765/health`
--   Interactive API docs (if enabled): `http://127.0.0.1:8765/docs`
+-   API base: `http://127.0.0.1:8766`
+-   Health check: `http://127.0.0.1:8766/health`
+-   Interactive API docs (if enabled): `http://127.0.0.1:8766/docs`
 
 Keep this terminal running while using the extension.
+
+In a second terminal, verify the backend:
+
+``` powershell
+Invoke-RestMethod http://127.0.0.1:8766/health
+```
+
+The response should contain `"status": "ok"`.
 
 ------------------------------------------------------------------------
 
@@ -327,7 +353,7 @@ Keep this terminal running while using the extension.
 
 If the extension cannot connect, verify that the backend is running and
 that the API base URL and manifest host permissions match
-`http://127.0.0.1:8765`.
+`http://127.0.0.1:8766`.
 
 ------------------------------------------------------------------------
 
@@ -398,7 +424,7 @@ service.
 Open this URL while the backend is running:
 
 ``` text
-http://127.0.0.1:8765/health
+http://127.0.0.1:8766/health
 ```
 
 A successful response indicates that FastAPI is running. It does not by
@@ -489,7 +515,7 @@ GEMINI_MODEL=gemini-2.5-flash
 
 1.  Confirm that the virtual environment is activated.
 2.  Start the backend using the Uvicorn command above.
-3.  Open `http://127.0.0.1:8765/health`.
+3.  Open `http://127.0.0.1:8766/health`.
 4.  Confirm that `API` in `extension/popup.js` uses the same host and
     port.
 5.  Confirm that `extension/manifest.json` allows the local backend
@@ -521,7 +547,7 @@ relevant text in your question, or try a page area that is exposed in
 the DOM. Do not assume the model can see content that was never sent to
 it.
 
-### Port 8765 is already in use
+### Port 8766 is already in use
 
 Stop the other process using that port, or choose another port and
 update both the extension's API base URL and its manifest host
