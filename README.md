@@ -362,10 +362,12 @@ that the API base URL and manifest host permissions match
 1.  Start the FastAPI backend.
 2.  Open a normal webpage in Chrome.
 3.  Click the ScreenPilot extension icon.
-4.  Choose **Analyze This Page**.
-5.  Wait for the extension to confirm that page context was accepted.
-6.  Enter a question about the page and send it.
-7.  Ask follow-up questions using the captured context.
+4.  Choose **Open Full View** when you need more room than Chrome's
+    fixed-size extension popup provides.
+5.  Choose **Analyze This Page**.
+6.  Wait for the extension to confirm that page context was accepted.
+7.  Enter a question about the page and send it.
+8.  Ask follow-up questions using the captured context.
 
 For example, on a coding challenge page, you could ask:
 
@@ -373,6 +375,12 @@ For example, on a coding challenge page, you could ask:
 -   "What are the input and output requirements?"
 -   "Walk me through the SQL concepts I need to solve this."
 -   "Explain this error message."
+
+Math, chemistry, and physics equations in assistant responses are rendered
+as formatted notation. Subject-study answers explain what a problem asks,
+what information is known, the plan, each solution step, and a final check.
+Equation-containing answers use a ruled notebook-style study-notes layout.
+Use **Open Full View** to work in a larger browser tab.
 
 The quality of the answer depends on what the extension was able to
 extract. If important information is missing, select the relevant text

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScreenPilot AI</title>
     <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="vendor/katex.min.css">
 </head>
 
 <body>
@@ -17,9 +18,14 @@
                 <p>Your personal AI copilot</p>
             </div>
 
-            <button id="newChat" class="new-chat-btn" type="button">
-                + New Chat
-            </button>
+            <div class="header-actions">
+                <button id="openFullView" class="full-view-btn" type="button">
+                    OPEN FULL VIEW ↗
+                </button>
+                <button id="newChat" class="new-chat-btn" type="button">
+                    + New Chat
+                </button>
+            </div>
         </header>
 
         <section class="status-section">
@@ -88,6 +94,8 @@
 
     <script src="vendor/purify.min.js"></script>
     <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/katex.min.js"></script>
+    <script src="vendor/auto-render.min.js"></script>
     <script src="popup.js"></script>
 </body>
 </html>

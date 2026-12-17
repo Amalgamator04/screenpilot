@@ -12,6 +12,7 @@
   "type": "commonjs",
   "dependencies": {
     "dompurify": "^3.1.6",
+    "katex": "^0.19.1",
     "marked": "^12.0.2"
   }
 }

@@ -13,7 +13,12 @@ const questionEl = document.getElementById("question");
 const askBtn = document.getElementById("ask");
 const analyzeBtn = document.getElementById("analyze");
 const newChatBtn = document.getElementById("newChat");
+const openFullViewBtn = document.getElementById("openFullView");
 const conversationSelect = document.getElementById("conversationSelect");
+
+if (new URLSearchParams(window.location.search).get("view") === "full") {
+    document.body.classList.add("full-page");
+}
 
 
 // ----------------------------------
@@ -62,6 +67,25 @@ function renderMarkdown(content) {
     return DOMPurify.sanitize(html);
 }
 
+function restoreDisplayMathLineBreaks(element) {
+    element.querySelectorAll("p").forEach(paragraph => {
+        const nodes = [...paragraph.childNodes];
+        const plainTextAndBreaks = nodes.every(
+            node => node.nodeType === Node.TEXT_NODE || node.nodeName === "BR"
+        );
+
+        if (!plainTextAndBreaks) return;
+
+        const text = nodes
+            .map(node => node.nodeName === "BR" ? "\n" : node.textContent)
+            .join("");
+
+        if (/^\s*(?:\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])\s*$/.test(text)) {
+            paragraph.textContent = text;
+        }
+    });
+}
+
 
 // ----------------------------------
 // CHAT MESSAGE DISPLAY
@@ -97,9 +121,17 @@ function showWelcome() {
 
 function addMessage(role, content, options = {}) {
     const message = document.createElement("article");
+    const hasMath = role !== "user" &&
+        /\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$[^$\n]+\$/.test(
+            String(content || "")
+        );
 
     message.className =
         role === "user" ? "message user-message" : "message ai-message";
+
+    if (hasMath) {
+        message.classList.add("notebook-message");
+    }
 
     if (options.pending) {
         message.classList.add("pending-message");
@@ -115,6 +147,9 @@ function addMessage(role, content, options = {}) {
     const label = document.createElement("div");
     label.className = "message-label";
     label.textContent = role === "user" ? "YOU" : "SCREENPILOT";
+    if (hasMath) {
+        label.textContent = "SUBJECT STUDY NOTES";
+    }
 
     const contentEl = document.createElement("div");
     contentEl.className = "message-content";
@@ -126,6 +161,18 @@ function addMessage(role, content, options = {}) {
 
         if (html !== null) {
             contentEl.innerHTML = html;
+            restoreDisplayMathLineBreaks(contentEl);
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(contentEl, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "\\[", right: "\\]", display: true },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "$", right: "$", display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
         } else {
             contentEl.textContent = content;
         }
@@ -225,6 +272,12 @@ newChatBtn.addEventListener("click", async () => {
 
     questionEl.value = "";
     questionEl.focus();
+});
+
+openFullViewBtn.addEventListener("click", () => {
+    chrome.tabs.create({
+        url: chrome.runtime.getURL("popup.html?view=full")
+    });
 });
 
 
