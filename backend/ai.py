@@ -22,13 +22,18 @@ async def answer(
     screenshot: bytes | None = None,
     history: list[dict] | None = None
 ) -> str:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    api_keys = []
+    for variable in ("GEMINI_API_KEY", "GEMINI_API_KEY_2"):
+        api_key = os.getenv(variable, "").strip()
+        if api_key and api_key not in api_keys:
+            api_keys.append(api_key)
+
+    if not api_keys:
         raise RuntimeError(
-            "Gemini is not configured. Add GEMINI_API_KEY to .env and restart the backend."
+            "Gemini is not configured. Add GEMINI_API_KEY or GEMINI_API_KEY_2 "
+            "to .env and restart the backend."
         )
 
-    client = genai.Client(api_key=api_key)
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
     contents = []
@@ -61,8 +66,14 @@ async def answer(
 
     contents.append(types.Content(role="user", parts=current_parts))
 
-    response = await client.aio.models.generate_content(
-        model=model,
-        contents=contents
-    )
-    return response.text or "I couldn't produce a response. Please try again."
+    for index, api_key in enumerate(api_keys):
+        try:
+            client = genai.Client(api_key=api_key)
+            response = await client.aio.models.generate_content(
+                model=model,
+                contents=contents
+            )
+            return response.text or "I couldn't produce a response. Please try again."
+        except Exception:
+            if index == len(api_keys) - 1:
+                raise

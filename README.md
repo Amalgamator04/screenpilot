@@ -304,12 +304,16 @@ Then edit `.env` and replace the placeholder:
 
 ``` env
 GEMINI_API_KEY=replace_with_your_gemini_api_key
+GEMINI_API_KEY_2=
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-Replace the placeholder with your own key. Never commit the real `.env`
-file or paste API keys into issues, screenshots, README files, or source
-code.
+Replace the primary key placeholder with your own key. Optionally set
+`GEMINI_API_KEY_2` to a second Gemini API key; if a request using the
+primary key fails, ScreenPilot retries that request once with the second
+key and the same model. Keep the keys private: never commit the real
+`.env` file or paste API keys into issues, screenshots, README files, or
+source code.
 
 ### 5. Start the backend
 
