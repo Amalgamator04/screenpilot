@@ -6,7 +6,7 @@ class BrowserContext(BaseModel):
     url: str = Field(default="", max_length=2000)
     title: str = Field(default="", max_length=500)
     selected_text: str = Field(default="", max_length=12000)
-    page_text: str = Field(default="", max_length=30000)
+    page_text: str = ""
     headings: list[str] = Field(default_factory=list, max_length=100)
     captured_at: str = ""
 

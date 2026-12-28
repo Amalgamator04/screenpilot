@@ -315,6 +315,11 @@ key and the same model. Keep the keys private: never commit the real
 `.env` file or paste API keys into issues, screenshots, README files, or
 source code.
 
+Long captured page context is processed in bounded sections and combined
+into one answer, so the extension does not truncate page text at a fixed
+character limit. Very large pages can take longer and use more Gemini
+requests.
+
 ### 5. Start the backend
 
 On Windows, double-click `run_backend.bat` in the project folder. Keep

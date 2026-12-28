@@ -438,7 +438,7 @@ analyzeBtn.addEventListener("click", async () => {
 
                     page_text: clean(
                         document.body?.innerText
-                    ).slice(0, 30000)
+                    )
                 };
             }
         });
